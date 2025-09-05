@@ -1,0 +1,110 @@
+:root{
+  --bg: #0b0f1a;
+  --panel: #11182a;
+  --panel-2: #0f1424;
+  --text: #e9edf1;
+  --muted: #97a6c1;
+  --primary: #6c8cff;     
+  --primary-strong: #5576ff;
+  --accent: #17d1b2;
+  --danger: #ff7373;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, #101735 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 90%, #081a2a 0%, transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+.wrap{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+.calc{
+  width:min(380px, 92vw);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.brand{
+  letter-spacing: .8px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 6px 2px 12px;
+  user-select: none;
+}
+.brand span{ color: var(--accent); }
+
+.display{
+  width:100%;
+  height: 74px;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: #0a0f1c;
+  color: var(--text);
+  font-size: 34px;
+  font-weight: 600;
+  text-align: right;
+  outline: 2px solid rgba(255,255,255,.06);
+  box-shadow: inset 0 0 0 999px rgba(255,255,255,0); /* fix for iOS bevel */
+}
+.display::placeholder{ color: #5d6a86; }
+
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.btn{
+  height:64px;
+  border:none;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  background: #1a2338;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.03);
+  cursor:pointer;
+  transition: transform .06s ease, box-shadow .2s ease, background .2s ease, filter .2s ease;
+}
+.btn:hover{ filter: brightness(1.05); }
+.btn:active{ transform: translateY(1px) scale(.995); }
+
+.btn-op{
+  background: #1e2b4d;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.btn-func{
+  background: #2a1d24;
+  color: #ffb3b3;
+}
+.btn-func[data-action="clear"]{ background:#2a1c20; color: var(--danger); }
+
+.btn-eq{
+  background: linear-gradient(180deg, var(--primary), var(--primary-strong));
+  color: white;
+}
+
+@media (max-width: 360px){
+  .display{ font-size: 28px; height: 64px; }
+  .btn{ height:56px; font-size:18px; }
+}
